@@ -1,0 +1,128 @@
+{
+  "schemaVersion": 1,
+  "id": "animated-background-connected",
+  "title": "Animated background: connected consumer",
+  "status": "example",
+  "view": "component",
+  "focus": "component",
+  "definitions": [
+    {
+      "id": "com.clodhub.animated-background",
+      "name": "Animated background",
+      "kind": "component",
+      "status": "example",
+      "package": "pkg:clod/com.clodhub/animated-background",
+      "version": "0.1.0",
+      "ports": [
+        {
+          "id": "theme",
+          "name": "Theme",
+          "direction": "input",
+          "kind": "interface",
+          "type": "com.clodhub/theme",
+          "version": "2.0.0",
+          "required": true,
+          "cardinality": "one"
+        },
+        {
+          "id": "animated-background",
+          "name": "Animated background",
+          "direction": "output",
+          "kind": "interface",
+          "type": "com.clodhub/animated-background",
+          "version": "1.0.0"
+        }
+      ],
+      "settings": [
+        {
+          "id": "style",
+          "name": "Style",
+          "type": "string",
+          "required": false,
+          "secret": false,
+          "default": "rising"
+        },
+        {
+          "id": "density",
+          "name": "Density",
+          "type": "number",
+          "required": false,
+          "secret": false,
+          "default": 100
+        },
+        {
+          "id": "speed",
+          "name": "Speed",
+          "type": "number",
+          "required": false,
+          "secret": false,
+          "default": 100
+        }
+      ]
+    },
+    {
+      "id": "consumer",
+      "name": "Example application consumer",
+      "kind": "application",
+      "status": "example",
+      "revision": "0.1.0",
+      "ports": [
+        {
+          "id": "animated-background",
+          "name": "Animated background",
+          "direction": "input",
+          "kind": "interface",
+          "type": "com.clodhub/animated-background",
+          "version": "1.0.0",
+          "required": true,
+          "cardinality": "one"
+        },
+        {
+          "id": "theme",
+          "name": "Theme",
+          "direction": "output",
+          "kind": "interface",
+          "type": "com.clodhub/theme",
+          "version": "2.0.0"
+        }
+      ],
+      "settings": []
+    }
+  ],
+  "instances": [
+    {
+      "id": "component",
+      "name": "Animated background",
+      "definition": "com.clodhub.animated-background",
+      "configuration": {}
+    },
+    {
+      "id": "consumer",
+      "name": "Example consumer",
+      "definition": "consumer",
+      "configuration": {}
+    }
+  ],
+  "connections": [
+    {
+      "source": {
+        "instance": "component",
+        "port": "animated-background"
+      },
+      "target": {
+        "instance": "consumer",
+        "port": "animated-background"
+      }
+    },
+    {
+      "source": {
+        "instance": "consumer",
+        "port": "theme"
+      },
+      "target": {
+        "instance": "component",
+        "port": "theme"
+      }
+    }
+  ]
+}

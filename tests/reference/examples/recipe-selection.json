@@ -1,0 +1,282 @@
+{
+  "description": "How a recipe chooses a look under the current job rules (component standard, rules 4, 7, 14, 15 and 23; clod/clod/recipe.py, select). The look question has no effects: each look is its own provider, and the theme job's candidates carry includedWhen conditions on the answer, so exactly one candidate is left and rule 7 selects it (lowest cost among those that fit; every look's profile is any, cost none). The slot is named theme in both recipes, so the look installs at components/theme/ whichever it is. A substitution (clod design --substitute theme=NAME@VERSION) fixes the slot and skips the job, which is how the swap test puts a light look into a recipe whose answers name a dark one. OurPoker's fragment is its real recipe's, as classes/prepare_ourpoker_theme_recipe.py builds it: the six looks, a separate cardBack question for the card backs, and no background setting, so the background runs with its defaults. The versions and the suitability every look provider ships are ClodHub's candidates' (classes/proof/theme-package-candidates.json); the class digests are all zeros until the classes are published. Checked with clod's evaluator code (World, select, settings) against these fragments, the fit check left out because the classes are drafts.",
+  "suitability": {
+    "format": 1,
+    "jobs": ["theme"],
+    "profiles": [
+      {
+        "id": "any",
+        "load": {},
+        "cost": "none",
+        "regions": ["any"],
+        "compliance": []
+      }
+    ],
+    "notes": "Pure library; no provider limits apply."
+  },
+  "webShop": {
+    "questions": [
+      {
+        "id": "look",
+        "ask": "default",
+        "question": "Which look: noir (dark with a gold accent), ivory (light and warm) or sage (light with green)?",
+        "askAgent": "Match the owner's brand or current site: dark brands noir, light ones ivory or sage.",
+        "type": "choice",
+        "options": ["noir", "ivory", "sage"],
+        "default": "noir",
+        "effects": []
+      },
+      {
+        "id": "accentColour",
+        "ask": "default",
+        "question": "Which accent colour, written hex and six hexadecimal digits (for example hex C9A84C)? Leave empty for the look's own.",
+        "askAgent": "The brand colour, written as `hex RRGGBB` (for example `hex C9A84C`); empty keeps the look's accent. It must read at 4.5:1 on the look's surfaces, and so must the hover and pressed colours derived from it, or the build stops on every platform.",
+        "type": "text",
+        "default": "",
+        "effects": [
+          {
+            "sets": { "theme.primaryColour": "$answer" }
+          }
+        ]
+      }
+    ],
+    "components": [
+      {
+        "id": "theme",
+        "class": {
+          "name": "pkg:clod/com.clodhub/theme-class",
+          "version": "2.0.0",
+          "digest": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "preferred": { "name": "pkg:clod/com.clodhub/theme-noir", "version": "0.1.0" },
+        "configuration": {},
+        "includedWhen": null
+      }
+    ],
+    "jobs": [
+      {
+        "id": "theme",
+        "slot": "theme",
+        "candidates": [
+          {
+            "component": "pkg:clod/com.clodhub/theme-noir",
+            "version": "0.1.0",
+            "profile": "any",
+            "includedWhen": "look == 'noir'"
+          },
+          {
+            "component": "pkg:clod/com.clodhub/theme-ivory",
+            "version": "0.1.0",
+            "profile": "any",
+            "includedWhen": "look == 'ivory'"
+          },
+          {
+            "component": "pkg:clod/com.clodhub/theme-sage",
+            "version": "0.1.0",
+            "profile": "any",
+            "includedWhen": "look == 'sage'"
+          }
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "source": { "instance": "theme", "port": "theme" },
+        "target": { "instance": "application", "port": "theme" }
+      }
+    ]
+  },
+  "ourPoker": {
+    "questions": [
+      {
+        "id": "look",
+        "ask": "default",
+        "question": "Which look should the game use?",
+        "askAgent": "Choose night, contrast-night, daylight, noir, ivory or sage from the request; otherwise keep night.",
+        "type": "choice",
+        "options": ["night", "contrast-night", "daylight", "noir", "ivory", "sage"],
+        "default": "night",
+        "effects": []
+      },
+      {
+        "id": "cardBack",
+        "ask": "default",
+        "question": "Should card backs be striped or plain?",
+        "askAgent": "Keep stripes unless the request asks for plain card backs.",
+        "type": "choice",
+        "options": ["stripes", "plain"],
+        "default": "stripes",
+        "effects": [
+          {
+            "sets": { "card-graphics.backStyle": "$answer", "application.cardBack": "$answer" }
+          }
+        ]
+      }
+    ],
+    "components": [
+      {
+        "id": "theme",
+        "class": {
+          "name": "pkg:clod/com.clodhub/theme-class",
+          "version": "2.0.0",
+          "digest": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "preferred": { "name": "pkg:clod/com.clodhub/theme", "version": "0.13.0" },
+        "configuration": {},
+        "includedWhen": null
+      },
+      {
+        "id": "animated-background",
+        "class": {
+          "name": "pkg:clod/com.clodhub/animated-background-class",
+          "version": "1.0.0",
+          "digest": "0000000000000000000000000000000000000000000000000000000000000000"
+        },
+        "preferred": { "name": "pkg:clod/com.clodhub/animated-background", "version": "0.1.0" },
+        "configuration": {},
+        "includedWhen": null
+      }
+    ],
+    "jobs": [
+      {
+        "id": "theme",
+        "slot": "theme",
+        "candidates": [
+          {
+            "component": "pkg:clod/com.clodhub/theme",
+            "version": "0.13.0",
+            "profile": "any",
+            "includedWhen": "look == 'night'"
+          },
+          {
+            "component": "pkg:clod/com.clodhub/theme-high-contrast",
+            "version": "0.9.0",
+            "profile": "any",
+            "includedWhen": "look == 'contrast-night'"
+          },
+          {
+            "component": "pkg:clod/com.clodhub/theme-daylight",
+            "version": "0.1.0",
+            "profile": "any",
+            "includedWhen": "look == 'daylight'"
+          },
+          {
+            "component": "pkg:clod/com.clodhub/theme-noir",
+            "version": "0.1.0",
+            "profile": "any",
+            "includedWhen": "look == 'noir'"
+          },
+          {
+            "component": "pkg:clod/com.clodhub/theme-ivory",
+            "version": "0.1.0",
+            "profile": "any",
+            "includedWhen": "look == 'ivory'"
+          },
+          {
+            "component": "pkg:clod/com.clodhub/theme-sage",
+            "version": "0.1.0",
+            "profile": "any",
+            "includedWhen": "look == 'sage'"
+          }
+        ]
+      }
+    ],
+    "connections": [
+      {
+        "source": { "instance": "theme", "port": "theme" },
+        "target": { "instance": "web-host", "port": "theme" }
+      },
+      {
+        "source": { "instance": "theme", "port": "theme" },
+        "target": { "instance": "apple-host", "port": "theme" }
+      },
+      {
+        "source": { "instance": "theme", "port": "theme" },
+        "target": { "instance": "android-host", "port": "theme" }
+      },
+      {
+        "source": { "instance": "theme", "port": "theme" },
+        "target": { "instance": "animated-background", "port": "theme" }
+      },
+      {
+        "source": { "instance": "theme", "port": "theme" },
+        "target": { "instance": "controls", "port": "theme" }
+      },
+      {
+        "source": { "instance": "theme", "port": "theme" },
+        "target": { "instance": "table-layout", "port": "theme" }
+      },
+      {
+        "source": { "instance": "theme", "port": "theme" },
+        "target": { "instance": "card-graphics", "port": "theme" }
+      },
+      {
+        "source": { "instance": "theme", "port": "theme" },
+        "target": { "instance": "chip-graphics", "port": "theme" }
+      },
+      {
+        "source": { "instance": "theme", "port": "theme" },
+        "target": { "instance": "application", "port": "theme" }
+      },
+      {
+        "source": { "instance": "animated-background", "port": "animated-background" },
+        "target": { "instance": "application", "port": "animated-background" }
+      }
+    ]
+  },
+  "outcomes": [
+    {
+      "recipe": "webShop",
+      "answers": {},
+      "selections": {
+        "theme": { "component": "pkg:clod/com.clodhub/theme-noir", "version": "0.1.0", "profile": "any" }
+      },
+      "settings": {
+        "theme": { "primaryColour": "none" }
+      }
+    },
+    {
+      "recipe": "webShop",
+      "answers": { "look": "ivory", "accentColour": "hex 1D4ED8" },
+      "selections": {
+        "theme": { "component": "pkg:clod/com.clodhub/theme-ivory", "version": "0.1.0", "profile": "any" }
+      },
+      "settings": {
+        "theme": { "primaryColour": "hex 1D4ED8" }
+      }
+    },
+    {
+      "recipe": "webShop",
+      "answers": { "look": "sage" },
+      "selections": {
+        "theme": { "component": "pkg:clod/com.clodhub/theme-sage", "version": "0.1.0", "profile": "any" }
+      },
+      "settings": {
+        "theme": { "primaryColour": "none" }
+      }
+    },
+    {
+      "recipe": "ourPoker",
+      "answers": { "look": "daylight", "cardBack": "plain" },
+      "selections": {
+        "theme": { "component": "pkg:clod/com.clodhub/theme-daylight", "version": "0.1.0", "profile": "any" }
+      },
+      "settings": {
+        "theme": { "primaryColour": "none" },
+        "animated-background": { "style": "rising", "density": 100, "speed": 100 }
+      }
+    },
+    {
+      "recipe": "ourPoker",
+      "answers": { "look": "night" },
+      "substitute": { "theme": "pkg:clod/com.clodhub/theme-ivory@0.1.0" },
+      "selections": {
+        "theme": { "component": "pkg:clod/com.clodhub/theme-ivory", "version": "0.1.0", "reason": "substituted" }
+      },
+      "settings": {
+        "theme": { "primaryColour": "none" },
+        "animated-background": { "style": "rising", "density": 100, "speed": 100 }
+      }
+    }
+  ]
+}
