@@ -1,0 +1,29 @@
+{
+  "generator": {
+    "path": "classes/stage_background_provider.py",
+    "digest": "7c54a9fd31e7fbe1ed7e4ffeeccba3107f0b6dd6a01a7673e47513b9d000110e"
+  },
+  "inputs": {
+    "classes/stage_background_provider.py": "7c54a9fd31e7fbe1ed7e4ffeeccba3107f0b6dd6a01a7673e47513b9d000110e",
+    "classes/background_runtime.ts": "3920de4ba602d0c46e1821977d4471d35300d601aac64d1a2136945721c03056",
+    "classes/background_native/AnimatedBackground.kt": "91417b7aa7662c4180a073a1e469148fcc517484fe62471ed37e56c2eda82798",
+    "classes/background_native/AnimatedBackgroundView.swift": "5ae4e68a2e901234e31979a07b77b6afdf957d36a4b359c430716f71c3880c7a",
+    "classes/background_native/BackgroundMath.kt": "e919bd3efdf99db67c11bfa59ede7bbe2a7a18b9f0b88d00de903163b6ce86ac",
+    "classes/background_native/BackgroundMath.swift": "a5f349f997bff7450c6dc191825d69f4afd2f973915d6dd0679e1d0c94e353d7",
+    "recipes/webshop/authoring/theme-2.0/animated-background.json": "6c70ed5f0f1aada817fe379d6f4d30935011f63662ef14a481246411b1ebe69f",
+    "recipes/webshop/authoring/theme-2.0/checks/consumers.mjs": "17add8d732eee398d67b82589092ec83a2fbf24f245ae1bdb1a0fa61fea48ce0",
+    "recipes/webshop/authoring/theme-2.0/checks/reference.mjs": "5807a9880495fdc7f452d2531c965c9214d6d2edfeeb53365e72ca20ca483690"
+  },
+  "implementation": {
+    "implementation/web/settings.ts": "e7258fa94a1fc2fd4e8830418021764cfa49d64d7fcb236493f868fe829d1057",
+    "implementation/web/runtime.ts": "01afad8c39c0f6776793dca4197c3417175c900f29f2c3c86f75d3fa5ca55ccc",
+    "implementation/web/package.json": "1239d4d885dcad42201a27ed9324f8f0f760b78700d8db9ced39a511cffe7eae",
+    "implementation/web/index.ts": "a8ce31631ee2be0326706b654e383dd463595eb5e11e1af6e8749901d9d4fd66",
+    "implementation/apple/Sources/BackgroundInstalled.swift": "29e1e27e93ba110ca8c710f20cced76661c6adfb5321863ffd882ae7b9ee359f",
+    "implementation/apple/Sources/BackgroundMath.swift": "a5f349f997bff7450c6dc191825d69f4afd2f973915d6dd0679e1d0c94e353d7",
+    "implementation/apple/Sources/AnimatedBackgroundView.swift": "5ae4e68a2e901234e31979a07b77b6afdf957d36a4b359c430716f71c3880c7a",
+    "implementation/android/src/main/java/com/clodhub/background/BackgroundMath.kt": "e919bd3efdf99db67c11bfa59ede7bbe2a7a18b9f0b88d00de903163b6ce86ac",
+    "implementation/android/src/main/java/com/clodhub/background/BackgroundInstalled.kt": "0f1efd49012d1e7d362fe5e5827eaa026d4fbdf49def5017adda4dce3688fd0c",
+    "implementation/android/src/main/java/com/clodhub/background/AnimatedBackground.kt": "91417b7aa7662c4180a073a1e469148fcc517484fe62471ed37e56c2eda82798"
+  }
+}
